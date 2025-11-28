@@ -1,0 +1,18 @@
+[build]
+  command = "pnpm install --no-frozen-lockfile && npm run build:client"
+  functions = "netlify/functions"
+  publish = "dist/spa"
+
+[build.environment]
+  PNPM_FLAGS = "--no-frozen-lockfile"
+
+
+[functions]
+  external_node_modules = []
+  node_bundler = "esbuild"
+
+[[redirects]]
+  force = true
+  from = "/api/*"
+  status = 200
+  to = "/.netlify/functions/api/:splat"
